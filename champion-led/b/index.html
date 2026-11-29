@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <title>챔피언 LED 전광판</title>
 <style>
@@ -145,7 +146,8 @@
   };
   var bar = document.getElementById('bar'), timer;
   function showBar() { bar.className = 'bar'; clearTimeout(timer); timer = setTimeout(function () { bar.className = 'bar hide'; }, 3500); }
-  addEventListener('click', function (e) { if (e.target === canvas) showBar(); });
+  document.addEventListener('pointerdown', showBar, true);
+  document.addEventListener('touchstart', showBar, { capture: true, passive: true });
   showBar();
 })();
 </script>
