@@ -28,41 +28,56 @@
 <body>
 <div class="container">
   <h1>개인정보처리방침</h1>
-  <p class="updated">스콜 힐: 바람 언덕 포격전 (Squall Hill) · 최종 업데이트 2026년 12월 6일</p>
+  <p class="updated">스콜 힐: 바람 언덕 포격전 (Squall Hill) · 최종 업데이트 2026년 12월 7일 (0.4.0부터 적용)</p>
 
   <div class="summary">
-    <p>스콜 힐은 회원가입·로그인이 없고, 개발자 서버도 없으며, 인터넷으로 어떤 정보도 보내지 않습니다. 광고와 사용 통계·오류 보고 도구도 들어 있지 않습니다. 점수와 설정은 휴대폰 안에만 저장합니다.</p>
+    <p>스콜 힐은 회원가입·로그인이 없습니다. 0.4.0부터 '오늘의 1분' 순위와 친구 도전을 위해 <b>닉네임과 점수(쏜 기록)</b>를 개발자 서버로 보내고, 게임을 고치기 위해 <b>사용 통계</b>(Google Firebase 애널리틱스)를 보냅니다. 이름·전화번호·이메일·연락처·위치·광고 ID는 받지 않습니다. 둘 다 첫 화면에서 끌 수 있습니다.</p>
   </div>
 
-  <h2>1. 앱이 휴대폰 안에 저장하는 정보</h2>
+  <h2>1. 순위(오늘의 1분·친구 도전)를 위해 보내는 정보</h2>
   <table>
-    <tr><th>정보</th><th>목적</th><th>보관 위치</th></tr>
-    <tr><td>1분 사격·오늘의 1분 최고 점수, 연습 판 별과 최소 발 수</td><td>기록 보여 주기</td><td>휴대폰 안</td></tr>
-    <tr><td>판 수, 연속으로 한 판 수, 명중률 같은 내 기록 숫자</td><td>첫 화면 '내 기록' 표시</td><td>휴대폰 안</td></tr>
-    <tr><td>소리·손맛 연출 설정</td><td>설정 유지</td><td>휴대폰 안</td></tr>
+    <tr><th>정보</th><th>목적</th><th>보관</th></tr>
+    <tr><td>닉네임 (처음엔 '바람포수1234' 같은 무작위 이름, 순위 화면에서 바꿀 수 있음)</td><td>순위표에 보여 주기</td><td rowspan="3">개발자 서버(Supabase, 서울 리전). 삭제 요청 때까지, 서비스를 끝내면 지체 없이 삭제</td></tr>
+    <tr><td>휴대폰에서 만든 무작위 기기 키(계정·기기 고유번호 아님, 서버에는 그 해시만 저장)</td><td>같은 사람의 점수를 묶고 닉네임 바꾸기</td></tr>
+    <tr><td>판 기록: 판 번호(날짜·시드), 발마다 각도·세기·탄 종류·남은 초, 점수·무너뜨린 진지 수</td><td>서버가 같은 규칙으로 다시 계산해 점수가 맞는지 확인하고 순위 매기기</td></tr>
   </table>
-  <p>이름, 전화번호, 이메일, 연락처, 사진, 위치, 광고 ID를 받지 않으며, 위 정보도 휴대폰 밖으로 보내지 않습니다.</p>
+  <p>보내는 때: 오늘의 1분이나 친구 도전 판을 끝냈을 때, 그리고 결과를 공유할 때(공유한 판을 친구가 받은 도전 순위에 보이게 하려고). 순위에는 닉네임과 점수만 다른 사람에게 보입니다. 닉네임에 실명·연락처를 넣지 마세요.</p>
+  <p>첫 화면의 <b>'순위 참여 끔'</b>을 누르면 이후로는 아무것도 보내지 않습니다.</p>
 
-  <h2>2. 점수 공유</h2>
-  <p>결과 화면에서 '점수 공유'를 누르면 앱이 점수 카드 그림을 휴대폰 안에서 만들어 안드로이드 공유 창으로 넘깁니다. 어디로 보낼지는 사용자가 고르며, 앱과 개발자에게는 아무것도 전송되지 않습니다.</p>
+  <h2>2. 사용 통계 (Google Firebase 애널리틱스)</h2>
+  <p>어떤 모드를 몇 판 하는지, '한 번 더'를 누르는지, 점수 공유·도전 링크로 들어오는지 같은 사용 기록과 기기 정보(기종·OS 버전·앱 버전, 앱 설치마다 만들어지는 Firebase 앱 인스턴스 ID, 대략적인 국가)를 Google LLC의 Firebase 애널리틱스로 보냅니다. 게임을 고치는 데만 쓰고, 광고 ID는 모으지 않으며 광고 개인화에 쓰지 않습니다. Google의 보관 기간 설정(최대 14개월)에 따라 지워집니다. 첫 화면의 <b>'사용 통계 끔'</b>으로 끌 수 있습니다.</p>
 
-  <h2>3. 광고·결제</h2>
+  <h2>3. 처리 위탁과 국외 이전</h2>
+  <table>
+    <tr><th>받는 곳</th><th>하는 일</th><th>위치</th></tr>
+    <tr><td>Supabase, Inc.</td><td>순위 서버·데이터베이스 운영</td><td>서버: 대한민국 서울(ap-northeast-2), 회사: 미국</td></tr>
+    <tr><td>Google LLC (Firebase)</td><td>사용 통계</td><td>미국 등 Google 데이터 센터</td></tr>
+  </table>
+  <p>정보는 게임을 하는 동안 인터넷으로 위 서비스에 보내집니다. 원하지 않으면 1·2의 설정을 끄면 됩니다.</p>
+
+  <h2>4. 휴대폰 안에만 저장하는 정보</h2>
+  <p>최고 점수, 연습 판 별, 판 수·연속 판 수·명중률 같은 내 기록, 레벨·탄 주머니 선택, 소리·손맛 설정은 휴대폰 안에만 저장합니다.</p>
+
+  <h2>5. 점수 공유·도전 링크</h2>
+  <p>'점수 공유'는 점수 카드 그림을 휴대폰 안에서 만들어 안드로이드 공유 창으로 넘기고, '도전 링크'는 판 번호·점수·닉네임이 든 링크(michaelcho-haman.github.io/squall-hill/c?…)를 만듭니다. 어디로 보낼지는 사용자가 고릅니다. 링크를 연 사람의 브라우저는 그 판의 순위(닉네임·점수)를 개발자 서버에서 읽어 옵니다.</p>
+
+  <h2>6. 광고·결제</h2>
   <p>현재 버전에는 광고와 인앱 결제가 없습니다. 앞으로 넣게 되면 이 방침을 먼저 고치고 앱 업데이트로 알립니다.</p>
 
-  <h2>4. 보관과 삭제</h2>
-  <p>앱을 삭제하거나 휴대폰 설정에서 앱 데이터를 지우면 위 정보가 모두 지워집니다.</p>
+  <h2>7. 열람·삭제 요청</h2>
+  <p>순위에 올린 닉네임·점수를 지우고 싶으면 아래 문의 메일로 순위 화면의 닉네임을 알려 주세요. 확인 후 7일 안에 지웁니다. 앱을 지우거나 앱 데이터를 지우면 휴대폰 안의 정보와 기기 키가 지워지며, 이미 서버에 올린 기록은 요청해야 지워집니다.</p>
 
-  <h2>5. 어린이</h2>
+  <h2>8. 어린이</h2>
   <p>이 게임은 어린이를 주요 대상으로 만든 앱이 아닙니다. 만 14세 미만 어린이는 보호자와 함께 이용해 주세요.</p>
 
-  <h2>6. 변경</h2>
-  <p>방침이 바뀌면 이 페이지에 올리고, 중요한 변경은 앱 업데이트로 알립니다.</p>
+  <h2>9. 변경</h2>
+  <p>방침이 바뀌면 이 페이지에 올리고, 중요한 변경은 앱 업데이트로 알립니다. 이전 판(2026-12-06): 서버·통계 없음.</p>
 
-  <h2>7. 문의</h2>
+  <h2>10. 문의</h2>
   <p>Google Play 스토어 앱 페이지에 있는 개발자 연락처(이메일)로 보내 주세요.</p>
 
   <h2>English summary</h2>
-  <p>Squall Hill has no accounts, no developer server and sends no data over the internet. It contains no ads, analytics or crash-reporting SDKs. Scores, records and settings are stored only on your device. "Share score" draws a score image on your device and passes it to the Android share sheet; you choose where it goes, and nothing is sent to us. There are no in-app purchases in this version. Uninstalling the app or clearing its data deletes everything. Contact: the developer email on the Google Play listing.</p>
+  <p>Squall Hill has no accounts. From version 0.4.0, to run the daily and friend-challenge leaderboards it sends a nickname (random by default, editable), a random per-install key (only its hash is stored) and each finished run's shots and score to our server (Supabase, Seoul region), which replays the run to verify the score. Only nickname and score are shown to others. It also sends usage statistics and basic device info to Google Firebase Analytics; the advertising ID is not collected. Both can be turned off on the home screen ("순위 참여 끔", "사용 통계 끔"). Records and settings otherwise stay on your device. To delete leaderboard data, email the developer address on the Google Play listing with your nickname; we delete it within 7 days.</p>
 </div>
 </body>
 </html>
