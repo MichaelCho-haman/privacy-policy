@@ -44,16 +44,16 @@
     <tr><td>Lid reopened early</td><td>Minutes closed</td></tr>
     <tr><td>Fog wipe started, nap wiped, first night</td><td>None</td></tr>
     <tr><td>Night counted</td><td>Night number, hours closed, seconds spent wiping</td></tr>
-    <tr><td>Dress-up opened / item put on</td><td>None / item name</td></tr>
+    <tr><td>Dress-up opened / item put on</td><td>None / item ID (e.g. acorn_cap)</td></tr>
     <tr><td>Widget added or removed</td><td>None</td></tr>
     <tr><td>Bedtime reminder on or off</td><td>Reminder hour</td></tr>
     <tr><td>Full-set screen viewed</td><td>Where it was opened from</td></tr>
   </table>
-  <p>As user properties it sends a range for your number of nights (0, 1–3, 4–9, 10–29, 30–59, 60+) and whether you use the widget, the reminder and the full set (yes/no). Firebase also sends what it collects by default: automatic events such as first open, session start and screen view; device model, OS version, app version and language; and a random app instance ID created for each install.</p>
+  <p>As user properties it sends a range for your number of nights (0, 1–3, 4–9, 10–29, 30–59, 60+) and whether you use the widget, the reminder and the full set (yes/no). Firebase also sends what it collects by default: automatic events such as first open, session start and screen view; device category (phone or tablet), OS version, app version and language (granular device data such as the model, and city-level location, are switched off); and a random app instance ID created for each install.</p>
   <p><b>Location:</b> Google estimates a country- or region-level approximate location from the connection's IP address. Granular location (such as city) is turned off, and the IP address itself is not stored in Analytics.</p>
   <p><b>What we do not do:</b> we do not collect the advertising ID, do not use Google signals (ad personalisation), and do not set a user ID. Nothing is linked to your name or contact details.</p>
   <p><b>Retention:</b> event-level data is deleted automatically after 2 months and user-level data after 14 months. Reports that are already aggregated (for example, daily user counts) may be kept longer.</p>
-  <p><b>Turning it off:</b> switch off <b>Send usage stats</b> in the app's settings and nothing more is sent from then on. The automatic “first open” event may already have been sent when the app was first started.</p>
+  <p><b>Turning it off:</b> switch off <b>Send usage stats</b> in the app's settings and nothing more is sent from then on. The choice is saved, so collection stays off after a restart or a restore from backup. On a new install, the automatic “first open” event may already have been sent when the app was first started.</p>
 
   <h2>3. Processors and international transfer</h2>
   <table>
@@ -63,7 +63,7 @@
   <p>When you are online, this data is sent encrypted. The developer shares no data with any company other than Google.</p>
 
   <h2>4. Reminders</h2>
-  <p>The bedtime reminder is shown by your phone itself, once a day around the time you pick, and only if you turn it on. Nothing is sent to a server for it.</p>
+  <p>The bedtime reminder is shown by your phone itself, once a day around the time you pick, and only if you turn it on. No server is used to show it. If usage stats are on, turning the reminder on or off and its hour are sent as part of the stats in section 2.</p>
 
   <h2>5. Ads and payments</h2>
   <p>There are no ads. If an in-app purchase to unlock the full dress-up set is added, Google Play handles the payment and the developer never receives card details.</p>
