@@ -28,10 +28,10 @@
 <body>
 <div class="container">
 <h1>Privacy Policy</h1>
-<p class="updated">Mallang Bus · Last updated December 17, 2026 · <a href="../">한국어</a></p>
+<p class="updated">Mallang Bus · Last updated December 24, 2026 · <a href="../">한국어</a></p>
 
 <div class="summary">
-<p>Mallang Bus has no accounts and no developer server. Your progress and settings are saved on your phone. To make the game better we receive anonymous usage statistics (such as how far you got) and crash reports through Google Firebase, and you can turn usage statistics off in Settings. The game is free and shows Google AdMob ads; Google processes device information to serve them. Leaderboards run on Google Play Games (signing in is optional), and friends' rankings are shown only if you allow it.</p>
+<p>You can play without creating an account. Game progress is stored primarily on your device. Analytics event records are handled as described in section 2. To make the game better we receive usage statistics (such as how far you got and how long each level took) and crash reports through Google Firebase, and you can turn usage statistics off in Settings. The game is free and shows Google AdMob ads; Google processes device information to serve them. Leaderboards run on Google Play Games (signing in is optional), and friends' rankings are shown only if you allow it.</p>
 </div>
 
 <h2>Who we are</h2>
@@ -43,17 +43,20 @@
 <tr><td>Levels cleared, booster counts, daily challenge record</td><td>So you can keep playing</td><td>On your phone</td></tr>
 <tr><td>Sound, music, vibration and relaxed-mode settings, whether you bought "Remove ads"</td><td>To keep your settings</td><td>On your phone</td></tr>
 <tr><td>Weekly event and sticker album progress</td><td>So you can keep playing</td><td>On your phone</td></tr>
-<tr><td>Share card name (optional; empty means anonymous)</td><td>Printed on cards you send to friends</td><td>On your phone</td></tr>
+<tr><td>Name when sharing (optional; empty means anonymous)</td><td>Added to the message you share through an app you choose</td><td>On your phone</td></tr>
 </table>
-<p>We do not ask for your name, phone number, email, contacts, photos or precise location.</p>
+<p>We do not ask for your name, phone number, email, contacts, photos or precise location. Section 2 describes usage statistics, including level completion events and time taken for each completed attempt. Section 4 describes leaderboard data sent to Play Games.</p>
 
 <h2>2. Usage statistics and crash reports (Google Firebase)</h2>
 <ul>
-<li><b>Usage statistics (Firebase Analytics)</b>: levels started, cleared or stuck, the clear rating, time taken and undo count, booster use (type and where it came from: free, ad or share), whether an ad was watched to the end, sound setting changes, and the highest level unlocked. We use this only to see where players struggle and to tune difficulty.</li>
+<li><b>Usage statistics (Firebase Analytics)</b>: levels started, cleared or stuck, the clear rating, time taken and undo count, booster use (type and where it came from: free, ad or share), whether an ad was watched to the end, sound setting changes, and the highest level unlocked. We use this only to see where players struggle and to tune difficulty; for this we analyze the records per level in the BigQuery copy described below.</li>
 <li><b>Crash reports (Firebase Crashlytics)</b>: if the app closes unexpectedly, it sends the error, a short log of recent in-app actions (such as level changes and ads shown), device model, Android version, app version and memory state. We use this only to fix bugs.</li>
-<li>Also processed: a random app-instance ID created by Firebase, device type and approximate country. Firebase does not separately collect the advertising ID (ads are covered in section 3). No names or contacts are sent, and we never sell data.</li>
-<li>Data is sent encrypted to Google as our service provider; we only see aggregated statistics in the Firebase console. Google deletes analytics data after 2 months and crash reports after 90 days (Google defaults).</li>
-<li><b>Turn it off</b>: Settings → "Send usage stats".</li>
+<li>Also processed: a pseudonymous identifier that Google Analytics assigns to the app instance, a Firebase installation ID used for crash reports, device information, and approximate location inferred from the connection IP address. Firebase does not separately collect the advertising ID (ads are covered in section 3). No names or contacts are sent, and we never sell data.</li>
+<li>Data is sent encrypted to Google as our service provider. We view statistics in the Firebase and Google Analytics consoles.</li>
+<li>Google Analytics assigns a pseudonymous identifier to the app instance. Individual Analytics event records from the game are copied daily to a Google Cloud BigQuery dataset we manage in Seoul. Records can include event timestamps, the pseudonymous identifier, device information, and approximate location inferred from the connection IP address, such as country, region or city. We exclude advertising IDs from this export, and the app does not send names or contact details to Analytics.</li>
+<li>We manage the BigQuery copy and restrict access to authorized accounts through project and dataset permissions. Google processes the export and storage as our service provider.</li>
+<li><b>Retention</b>: Our current GA4 retention settings are two months for event-level data and 14 months for user-level data, with the user-level period reset on new activity. Expired GA4 data is removed in a monthly deletion process. Standard aggregated reports are unaffected by these settings. BigQuery sandbox tables expire 60 days after creation. Crashlytics begins deleting crash-report data after 90 days.</li>
+<li><b>Turn it off</b>: Settings → "Send usage stats". Turning off ‘Send usage stats’ stops new Analytics collection. Previously collected data remains subject to the retention periods above, and crash reporting operates separately.</li>
 <li>More: <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a></li>
 </ul>
 
@@ -74,8 +77,12 @@
 <li>You can delete Play Games data from your Play Games profile or Google Account. More: <a href="https://developer.android.com/games/pgs/data-collection">Play Games Services data collection</a></li>
 </ul>
 
-<h2>5. Share cards</h2>
-<p>When you tap "Share with a friend" or "Show off", the app draws an image on your phone with your level, route and sticker count (and your optional card name) and hands it to the Android share sheet. You choose where it goes; nothing is sent to us.</p>
+<h2>5. Sharing</h2>
+<p>When you tap "Share with a friend" or "Show off", the app hands a short message and a link (and your "Name when sharing", if you set one) to the Android share sheet. The message mentions your current level or the route you finished. You choose where it goes.</p>
+<ul>
+<li>The link opens a Mallang Bus share page for that route (hosted on GitHub Pages). The page shows a preview picture for each route. When it sends visitors on to Google Play, it adds a "came from sharing" source tag that includes the route number, so we can see the total number of installs that came from sharing in the Google Play Console.</li>
+<li>The share page has no analytics script, and we do not collect visit records. GitHub, which hosts the page, may keep standard server logs.</li>
+</ul>
 
 <h2>6. Purchases (Remove ads)</h2>
 <p>The "Remove ads" purchase is handled by Google Play billing. Google processes payment details; we never receive card numbers or other payment information. The app only checks whether you bought it and remembers that on your phone.</p>
@@ -90,18 +97,19 @@
 
 <h2>8. Keeping and deleting data</h2>
 <ul>
-<li>Everything stored in the app is deleted when you uninstall it or clear the app's data in your phone settings.</li>
-<li>Ads, statistics, crash and Play Games data processed by Google are kept and deleted according to the periods above and Google's policies.</li>
+<li>On your phone: information stored by the app is deleted from your phone when you uninstall it or clear the app's data in your phone settings.</li>
+<li>Uninstalling the app or clearing its data does not delete exported events or any separately held Android backup.</li>
+<li>Ads, statistics, crash and Play Games data processed by Google, and the BigQuery copy we manage, are kept and deleted according to the periods in section 2 and Google's policies.</li>
 </ul>
 
 <h2>9. Your rights</h2>
-<p>Depending on where you live (for example the EEA, UK or California), you may have the right to access, correct or delete personal data, to object to or restrict processing, to withdraw consent, and to complain to your local data protection authority. Because we have no server and no accounts, we hold no personal data about you ourselves; most requests are handled through the in-app settings above, your Google Account, or by contacting us and we will help.</p>
+<p>Depending on where you live (for example the EEA, UK or California), you may have the right to access, correct or delete personal data, to object to or restrict processing, to withdraw consent, and to complain to your local data protection authority. For privacy rights requests about the BigQuery copy we manage, email us at the developer contact address on Google Play. We will check whether we can identify the records relevant to your request and explain the next steps. Other requests can be handled through the in-app settings above or your Google Account, or contact us and we will help.</p>
 
 <h2>10. Children</h2>
 <p>The game has a friendly art style that anyone can enjoy, but it is not made mainly for children. Children under the age of digital consent in their country (13 in the US, up to 16 in parts of the EU) should play with a parent or guardian.</p>
 
 <h2>11. International transfers</h2>
-<p>Google may process the information described here on servers outside your country, including in the United States, under its own safeguards such as Standard Contractual Clauses.</p>
+<p>Google may process the information described here on servers outside your country, including in the United States, under its own safeguards such as Standard Contractual Clauses. The BigQuery copy described in section 2 is stored in Seoul, South Korea.</p>
 
 <h2>12. Changes</h2>
 <p>If this policy changes we will post it on this page, and important changes will be announced in an app update.</p>
